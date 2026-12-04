@@ -3,9 +3,9 @@ import { motion, useReducedMotion, type Variants } from 'framer-motion'
 import { ArrowDown, ArrowUpRight, Menu, X, MoveUpRight } from 'lucide-react'
 
 const projects = [
-  { n: '01', name: 'ALLTRADESVIEW', type: 'WEB APPLICATION / PRODUCT DESIGN', year: '2026', desc: 'A focused workspace for turning complex information into a clear, useful digital experience.', tags: ['React', 'TypeScript', 'Supabase'], tone: 'sage', mark: 'ATV' },
-  { n: '02', name: 'SKIERS TRADING SYSTEM', type: 'SOFTWARE ENGINEERING / PLATFORM', year: '2026', desc: 'A structured trading journal and performance management platform built around clarity, discipline and data.', tags: ['React', 'TypeScript', 'PostgreSQL'], tone: 'silver', mark: 'STS' },
-  { n: '03', name: 'MORE IN THE WORKSHOP', type: 'EXPERIMENTS / IN PROGRESS', year: '2026', desc: 'A growing collection of engineering experiments, interfaces and tools. More case studies coming soon.', tags: ['Engineering', 'Research', 'Design'], tone: 'warm', mark: 'LAB' },
+  { n: '01', name: 'WEB APPLICATION', type: 'FRONTEND ENGINEERING', year: '2026', desc: 'A responsive web experience built with a focus on clear navigation, thoughtful interface design and maintainable code.', tags: ['React', 'TypeScript', 'UI Design'], tone: 'sage', mark: 'WEB' },
+  { n: '02', name: 'FULL-STACK DEVELOPMENT', type: 'APPLICATION / DATABASE DESIGN', year: '2026', desc: 'Building connected application experiences, from user-facing interfaces to structured data and backend services.', tags: ['TypeScript', 'Database', 'APIs'], tone: 'silver', mark: 'DEV' },
+  { n: '03', name: 'ENGINEERING LAB', type: 'EXPERIMENTS / IN PROGRESS', year: '2026', desc: 'A growing collection of technical experiments, interface studies and practical engineering explorations.', tags: ['Engineering', 'Research', 'Prototyping'], tone: 'warm', mark: 'LAB' },
 ]
 const skills = ['Software development', 'Frontend engineering', 'Responsive interfaces', 'Database design', 'Problem solving', 'Systems thinking', 'UI implementation', 'Version control']
 const reveal: Variants = {
