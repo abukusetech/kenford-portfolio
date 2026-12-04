@@ -1,6 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { motion } from 'framer-motion'
-import { Github, Mail, Phone, Home, UserRound, Code2, BriefcaseBusiness, FileText, Menu, X, Palette, PenTool, Monitor, Instagram, LockKeyhole, LogOut, Trash2, UploadCloud, ExternalLink } from 'lucide-react'
+import { Github, Mail, Phone, Home, UserRound, Code2, BriefcaseBusiness, FileText, Menu, X, Palette, PenTool, Monitor, LockKeyhole, LogOut, Trash2, UploadCloud, ExternalLink } from 'lucide-react'
 import { supabase, ADMIN_EMAIL, type PortfolioProject } from './lib/supabase'
 
 const starterProjects: PortfolioProject[] = [
