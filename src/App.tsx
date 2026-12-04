@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { ArrowUpRight, Github, Mail, Phone, Home, UserRound, Code2, BriefcaseBusiness, FileText, Menu, X, ExternalLink } from 'lucide-react'
+import { ArrowUpRight, Github, Mail, Phone, Home, UserRound, Code2, BriefcaseBusiness, FileText, Menu, X } from 'lucide-react'
 
 const projects = [
   { id: '01', title: 'AllTradesView', kind: 'WEB APPLICATION', note: 'A trading journal and performance management platform focused on structured workflows and clear data presentation.', stack: 'REACT / TYPESCRIPT / SUPABASE' },
