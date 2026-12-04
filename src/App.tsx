@@ -6,7 +6,6 @@ import { supabase, ADMIN_EMAIL, type PortfolioProject } from './lib/supabase'
 const starterProjects: PortfolioProject[] = [
   { id: 'starter-1', title: 'AllTradesView', category: 'WEB APPLICATION', description: 'A web application project focused on structured workflows and clear data presentation.', thumbnail_url: '', project_url: '', alt_text: 'AllTradesView project preview', sort_order: 1 },
   { id: 'starter-2', title: 'Skiers Trading System', category: 'SOFTWARE PLATFORM', description: 'A web-based system developed around account management and application workflows.', thumbnail_url: '', project_url: '', alt_text: 'Skiers Trading System project preview', sort_order: 2 },
-  { id: 'starter-3', title: 'Brand & Logo Design', category: 'GRAPHIC DESIGN', description: 'Selected identity, logo and visual design work will be added here.', thumbnail_url: '', project_url: '', alt_text: 'Brand and logo design portfolio preview', sort_order: 3 },
 ]
 const faqs = [
   ['What do you do?', 'I am a computer engineering student and graphic designer. My work includes software development, web experiences, visual design and logo creation.'],
