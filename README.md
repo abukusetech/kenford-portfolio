@@ -2,26 +2,24 @@
 
 A cinematic, editorial portfolio for a computer engineer and software developer.
 
-## Local development
-
+## Run locally
 ```bash
 npm install
 npm run dev
 ```
 
 ## Production build
-
 ```bash
 npm run build
 ```
 
-## Portrait image
-
-Place the supplied portrait photo at `public/portrait.jpg`. The hero is wired to this path.
+## Add your portrait
+Copy the portrait photo you supplied into the `public` folder and name it **portrait.jpg**. The animated hero composition is wired to `/portrait.jpg`.
 
 ## Stack
-
 - React + TypeScript + Vite
 - Tailwind CSS
 - Framer Motion
 - Lucide React
+
+Social profile links can be added when supplied. The projects currently use concise portfolio summaries; we'll refine case-study outcomes with verified details as we review each project.
