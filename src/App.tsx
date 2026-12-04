@@ -142,7 +142,8 @@ function App() {
  const [path,setPath]=useState(window.location.pathname.replace(/\/$/,'') || '/')
  useEffect(()=>{const onPop=()=>setPath(window.location.pathname.replace(/\/$/,'')||'/');window.addEventListener('popstate',onPop);return()=>window.removeEventListener('popstate',onPop)},[])
  useEffect(()=>{const meta=path.startsWith('/case-study/')?['Case Study | Kenford Abukuse','A selected computer engineering and software development case study by Kenford Abukuse.']:pageMeta[path]||pageMeta['/404'];document.title=meta[0];let description=document.querySelector('meta[name="description"]');if(!description){description=document.createElement('meta');description.setAttribute('name','description');document.head.appendChild(description)}description.setAttribute('content',meta[1])},[path])
- useEffect(()=>{const dot=document.querySelector('.cursor-dot') as HTMLElement|null;if(!dot)return;const move=(event:MouseEvent)=>{dot.style.transform='translate('+event.clientX+'px,'+event.clientY+'px)'};window.addEventListener('mousemove',move);return()=>window.removeEventListener('mousemove',move)},[])\n const isCase=path.startsWith('/case-study/')
+ useEffect(()=>{const dot=document.querySelector('.cursor-dot') as HTMLElement|null;if(!dot)return;const move=(event:MouseEvent)=>{dot.style.transform='translate('+event.clientX+'px,'+event.clientY+'px)'};window.addEventListener('mousemove',move);return()=>window.removeEventListener('mousemove',move)},[])
+ const isCase=path.startsWith('/case-study/')
  const page=path==='/'?<MainPage/>:path==='/about'?<AboutPage/>:path==='/work'?<WorkPage/>:path==='/faq'?<FAQPage/>:path==='/privacy'?<LegalPage type="privacy"/>:path==='/terms'?<LegalPage type="terms"/>:path==='/thanks'?<ThanksPage/>:isCase?<CaseStudy id={path.split('/')[2]}/>:<NotFound/>
  return <><div className="cursor-dot"/><Header/>{page}<div className="mobile-contact"><a href="mailto:abukusekenford@gmail.com">CONTACT KENFORD ↗</a></div><Footer/></>
 }
