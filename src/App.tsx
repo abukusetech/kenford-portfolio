@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { ArrowDownRight, ArrowUpRight, Menu, X } from 'lucide-react'
+import { ArrowUpRight, Menu, X } from 'lucide-react'
 
 const projects = [
   { id: '01', title: 'WEB APPLICATIONS', kind: 'INTERFACE ENGINEERING', note: 'Responsive interfaces, considered interactions and practical user experiences.', stack: 'REACT / TYPESCRIPT / CSS' },
