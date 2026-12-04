@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { motion, useReducedMotion } from 'framer-motion'
-import { ArrowDown, ArrowUpRight, Github, Mail, Menu, X, Phone, MoveUpRight } from 'lucide-react'
+import { motion, useReducedMotion, type Variants } from 'framer-motion'
+import { ArrowDown, ArrowUpRight, Menu, X, MoveUpRight } from 'lucide-react'
 
 const projects = [
   { n: '01', name: 'ALLTRADESVIEW', type: 'WEB APPLICATION / PRODUCT DESIGN', year: '2026', desc: 'A focused workspace for turning complex information into a clear, useful digital experience.', tags: ['React', 'TypeScript', 'Supabase'], tone: 'sage', mark: 'ATV' },
@@ -8,13 +8,21 @@ const projects = [
   { n: '03', name: 'MORE IN THE WORKSHOP', type: 'EXPERIMENTS / IN PROGRESS', year: '2026', desc: 'A growing collection of engineering experiments, interfaces and tools. More case studies coming soon.', tags: ['Engineering', 'Research', 'Design'], tone: 'warm', mark: 'LAB' },
 ]
 const skills = ['Software development', 'Frontend engineering', 'Responsive interfaces', 'Database design', 'Problem solving', 'Systems thinking', 'UI implementation', 'Version control']
-const reveal = { hidden: { opacity: 0, y: 32 }, visible: { opacity: 1, y: 0, transition: { duration: .75, ease: [0.22, 1, 0.36, 1] } } }
+const reveal: Variants = {
+  hidden: { opacity: 0, y: 32 },
+  visible: { opacity: 1, y: 0, transition: { duration: .75, ease: [0.22, 1, 0.36, 1] } },
+}
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const reduceMotion = useReducedMotion()
   const closeMenu = () => setMenuOpen(false)
-  const motionProps = reduceMotion ? {} : { initial: 'hidden', whileInView: 'visible', viewport: { once: true, amount: .16 }, variants: reveal }
+  const motionProps = {
+    initial: reduceMotion ? false : 'hidden' as const,
+    whileInView: reduceMotion ? undefined : 'visible' as const,
+    viewport: { once: true, amount: .16 },
+    variants: reveal,
+  }
 
   return <main>
     <div className="grain" />
