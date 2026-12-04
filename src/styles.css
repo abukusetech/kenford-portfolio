@@ -16,3 +16,42 @@
 @media(max-width:1050px){.portfolio-shell{grid-template-columns:215px minmax(0,1fr)}.sidebar{padding:27px 16px 22px}.main-column{padding:20px 20px 0}.profile-hero{grid-template-columns:.9fr 1.1fr}.hero-copy{padding:42px 22px}.hero-copy h1{font-size:clamp(43px,6vw,65px)}.service-grid{grid-template-columns:repeat(2,1fr)}.project-card{width:300px}}
 @media(max-width:680px){.portfolio-shell{display:block;min-height:100vh;overflow:visible}.sidebar{padding:0 15px 10px;min-height:0;height:auto;position:relative;border-right:0;border-bottom:1px solid #1d2b42}.sidebar-mobile-top{height:58px;display:flex;align-items:center;justify-content:space-between}.sidebar-brand{font-weight:800;font-size:13px;letter-spacing:.4px}.sidebar-brand span{display:block;font:8px 'DM Mono',monospace;color:var(--cyan);letter-spacing:1.5px}.sidebar-toggle{background:transparent;border:1px solid #26364f;color:#dbe7f6;border-radius:7px;width:35px;height:35px;display:grid;place-items:center}.sidebar-toggle svg{width:17px}.profile-card{display:none}.side-nav{display:none;grid-template-columns:repeat(3,1fr);gap:6px;margin:0;padding:0 0 7px}.side-nav.is-open{display:grid}.side-nav>a{min-height:38px;padding:0 8px;gap:6px;font-size:10px}.side-nav>a svg{width:13px}.sidebar-bottom{display:none}.main-column{padding:12px 12px 0}.profile-hero{grid-template-columns:1fr;min-height:0}.hero-photo{grid-row:1;height:290px;min-height:290px}.hero-photo:after{background:linear-gradient(0deg,#080b14 0%,transparent 48%)}.hero-photo img{object-position:center 20%}.hero-copy{padding:0 20px 28px;margin-top:-8px}.hero-copy h1{font-size:58px}.hero-index{top:12px;right:12px}.hero-specialty{font-size:8px}.hero-text{font-size:11px;margin-top:15px}.hero-ctas{margin-top:18px}.focus-strip{justify-content:flex-start;gap:12px 18px;padding:16px 3px}.focus-strip>span{width:100%}.focus-strip b{font-size:9px}.intro-section{grid-template-columns:1fr;gap:20px;padding:48px 3%}.intro-content h2,.section-heading h2{font-size:35px}.services-section,.work-section{padding:48px 3%}.section-heading{align-items:flex-start;flex-direction:column;gap:10px}.section-heading>p{max-width:100%}.service-grid{grid-template-columns:1fr 1fr;gap:9px}.service-grid article{min-height:170px;padding:17px 13px}.service-grid article>svg{margin-bottom:18px}.project-card{width:78vw}.project-thumb{height:190px}.project-track{gap:11px;animation:none}.contact-section{grid-template-columns:1fr;padding:48px 3%;gap:20px}.contact-section h2{font-size:53px}.site-footer{padding:16px 3%;flex-wrap:wrap}.site-footer div{gap:12px}.content-page{padding:18px 3% 70px}.breadcrumbs{margin-bottom:48px}.content-page h1{font-size:50px}.prose,.listing,.faq-list{margin-left:0}.listing>a{grid-template-columns:28px 1fr}.listing small{display:none}.case-facts{gap:12px}.faq-list summary{font-size:12px}.admin-form{padding:17px}.admin-top{align-items:flex-start;flex-direction:column}.admin-top h1{font-size:45px}.admin-projects article>img,.admin-no-image{width:72px;height:55px}}
 @media(max-width:390px){.service-grid{grid-template-columns:1fr}.service-grid article{min-height:145px}.hero-copy h1{font-size:52px}.profile-actions a{padding:0 9px}}
+
+/* Footer stays at the bottom on every page */
+.main-column {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.main-column > .site-footer {
+  margin-top: auto;
+}
+
+@media (max-width: 680px) {
+  .main-column {
+    min-height: calc(100vh - 69px);
+  }
+}
+.whatsapp-contact {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 18px 20px;
+  margin-top: 18px;
+  border: 1px solid #25d366;
+  border-radius: 8px;
+  color: #25d366;
+  transition: background .2s, transform .2s;
+}
+.whatsapp-contact:hover {
+  background: #25d36614;
+  transform: translateY(-2px);
+}
+.whatsapp-contact span {
+  font: 9px 'DM Mono', monospace;
+  letter-spacing: 1px;
+}
+.whatsapp-contact strong {
+  font-size: 13px;
+}
