@@ -91,7 +91,22 @@ function ThanksPage(){return <main className="content-page"><span className="sec
 function NotFound(){return <main className="content-page"><span className="section-kicker">ERROR / 404</span><h1>Page not <em>found.</em></h1><p className="page-lead">The page you're looking for doesn't exist or may have moved.</p><a className="button-primary" href="/">Back to Home </a></main>}
 function AdminPage(){
  const [session,setSession]=useState<import('@supabase/supabase-js').Session|null>(null),[email,setEmail]=useState(ADMIN_EMAIL),[password,setPassword]=useState(''),[projects,setProjects]=useState<PortfolioProject[]>([]),[title,setTitle]=useState(''),[category,setCategory]=useState('WEB / SOFTWARE'),[description,setDescription]=useState(''),[projectUrl,setProjectUrl]=useState(''),[altText,setAltText]=useState(''),[file,setFile]=useState<File|null>(null),[busy,setBusy]=useState(false),[message,setMessage]=useState('')
- useEffect(()=>{if(!supabase)return;supabase.auth.getSession().then(({data})=>setSession(data.session));const {data:{subscription}}=supabase.auth.onAuthStateChange((_event,next)=>setSession(next));return()=>subscription.unsubscribe()},[])
+ useEffect(()=>{
+  if(!supabase)return
+  let active=true
+  let authEventReceived=false
+  const {data:{subscription}}=supabase.auth.onAuthStateChange((_event,next)=>{
+   authEventReceived=true
+   if(active)setSession(next)
+  })
+  void supabase.auth.getSession().then(({data,error})=>{
+   if(active&&!authEventReceived){
+    setSession(data.session)
+    if(error)setMessage(error.message)
+   }
+  })
+  return()=>{active=false;subscription.unsubscribe()}
+ },[])
  const load=async()=>{if(!supabase)return;const {data,error}=await supabase.from('portfolio_projects').select('*').order('sort_order',{ascending:true}).order('created_at',{ascending:false});if(error)setMessage(error.message);else setProjects((data||[]) as PortfolioProject[])}
  useEffect(()=>{if(session?.user?.email===ADMIN_EMAIL)void load()},[session])
  const signIn=async(e:FormEvent)=>{e.preventDefault();if(!supabase){setMessage('Supabase is not configured. Add the environment variables described in .env.example.');return}setBusy(true);setMessage('');const {error}=await supabase.auth.signInWithPassword({email,password});setBusy(false);if(error)setMessage(error.message)}
