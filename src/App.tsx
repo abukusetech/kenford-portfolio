@@ -95,13 +95,17 @@ function AdminPage(){
   if(!supabase)return
   let active=true
   let authEventReceived=false
-  const {data:{subscription}}=supabase.auth.onAuthStateChange((_event,next)=>{
+  const {data:{subscription}}=supabase.auth.onAuthStateChange((event,next)=>{
    authEventReceived=true
-   if(active)setSession(next)
+   if(!active)return
+   if(event==='SIGNED_OUT'){setSession(null);return}
+   if(next?.user?.email?.toLowerCase()===ADMIN_EMAIL.toLowerCase())setSession(next)
+   else if(event==='INITIAL_SESSION'||event==='SIGNED_IN')setSession(null)
   })
   void supabase.auth.getSession().then(({data,error})=>{
    if(active&&!authEventReceived){
-    setSession(data.session)
+    const current=data.session
+    setSession(current?.user?.email?.toLowerCase()===ADMIN_EMAIL.toLowerCase()?current:null)
     if(error)setMessage(error.message)
    }
   })
@@ -109,7 +113,7 @@ function AdminPage(){
  },[])
  const load=async()=>{if(!supabase)return;const {data,error}=await supabase.from('portfolio_projects').select('*').order('sort_order',{ascending:true}).order('created_at',{ascending:false});if(error)setMessage(error.message);else setProjects((data||[]) as PortfolioProject[])}
  useEffect(()=>{if(session?.user?.email===ADMIN_EMAIL)void load()},[session])
- const signIn=async(e:FormEvent)=>{e.preventDefault();if(!supabase){setMessage('Supabase is not configured. Add the environment variables described in .env.example.');return}setBusy(true);setMessage('');const {error}=await supabase.auth.signInWithPassword({email,password});setBusy(false);if(error)setMessage(error.message)}
+ const signIn=async(e:FormEvent)=>{e.preventDefault();if(!supabase){setMessage('Supabase is not configured. Add the environment variables described in .env.example.');return}setBusy(true);setMessage('');const {data,error}=await supabase.auth.signInWithPassword({email:email.trim(),password});setBusy(false);if(error){setMessage(error.message);return}if(data.session?.user?.email?.toLowerCase()===ADMIN_EMAIL.toLowerCase()){setSession(data.session);setMessage('Signed in successfully.')}else{await supabase.auth.signOut();setSession(null);setMessage('This account is not authorised as the portfolio administrator.')}}
  const addProject=async(e:FormEvent)=>{e.preventDefault();if(!supabase)return;if(!title.trim()){setMessage('Enter a project title.');return}setBusy(true);setMessage('Uploading project...');let thumbnailUrl='';if(file){const safeName=file.name.toLowerCase().replace(/[^a-z0-9.-]/g,'-');const path=Date.now()+'-'+safeName;const {error:uploadError}=await supabase.storage.from('project-thumbnails').upload(path,file,{upsert:false});if(uploadError){setBusy(false);setMessage(uploadError.message);return}thumbnailUrl=supabase.storage.from('project-thumbnails').getPublicUrl(path).data.publicUrl}
  const {error}=await supabase.from('portfolio_projects').insert({title:title.trim(),category,description,thumbnail_url:thumbnailUrl,project_url:projectUrl.trim(),alt_text:altText.trim()||title.trim(),sort_order:projects.length+1});setBusy(false);if(error){setMessage(error.message);return}setTitle('');setDescription('');setProjectUrl('');setAltText('');setFile(null);setMessage('Project published.');await load()}
  const removeProject=async(id:string)=>{if(!supabase||!window.confirm('Delete this project from the portfolio?'))return;const {error}=await supabase.from('portfolio_projects').delete().eq('id',id);if(error)setMessage(error.message);else{setMessage('Project deleted.');await load()}}
