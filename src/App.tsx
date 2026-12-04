@@ -34,7 +34,7 @@ function Sidebar({path}:{path:string}) {
      <span className="profile-role">Computer Engineer · Graphic Designer</span>
      <a href="/" className="profile-name">Kenford Abukuse</a>
      <div className="social-icons"><a href="https://github.com/abukusetech" target="_blank" rel="noreferrer" aria-label="GitHub"><Github size={15}/></a><a href="mailto:abukusekenford@gmail.com" aria-label="Email"><Mail size={15}/></a><a href="https://wa.me/254768860572" target="_blank" rel="noreferrer" aria-label="WhatsApp"><Phone size={15}/></a></div>
-     <div className="profile-actions"><a href="mailto:abukusekenford@gmail.com">Hire Me <ArrowRight size={13}/></a><a className="outline" href="https://wa.me/254768860572" target="_blank" rel="noreferrer">Contact Me</a></div>
+     <div className="profile-actions"><a href="mailto:abukusekenford@gmail.com">Hire Me</a><a className="outline" href="https://wa.me/254768860572" target="_blank" rel="noreferrer">Contact Me</a></div>
    </div>
    <nav className={open?'side-nav is-open':'side-nav'} aria-label="Main navigation">
      {links.map(([href,label,Icon])=><a key={label} className={(path===href || (href==='/#services'&&path==='/') || (href==='/#contact'&&path==='/'))?'active':''} href={href} onClick={()=>setOpen(false)}><Icon size={16}/><span>{label}</span></a>)}
