@@ -44,9 +44,10 @@ function Hero(){return <motion.section className="profile-hero" id="home" initia
  <span className="hero-index">PORTFOLIO / 2026</span>
  </motion.section>}
 function ProjectMarquee({projects}:{projects:PortfolioProject[]}) {
- if(!projects.length)return <div className="project-empty">New projects will appear here as they are published.</div>
+ const uniqueProjects=Array.from(new Map(projects.map(project=>[project.id,project])).values())
+ if(!uniqueProjects.length)return <div className="project-empty">New projects will appear here as they are published.</div>
  return <div className="project-marquee" aria-label="Selected projects, scroll horizontally">
-  <div className="project-track">{projects.map((p)=><a className="project-card" href={p.project_url} target="_blank" rel="noopener noreferrer" key={p.id}>
+  <div className="project-track">{uniqueProjects.map((p)=><a className="project-card" href={p.project_url} target="_blank" rel="noopener noreferrer" key={p.id}>
    <div className="project-thumb">{p.thumbnail_url?<img src={p.thumbnail_url} alt={p.alt_text||p.title} loading="lazy"/>:<div className="thumb-fallback"><span>{p.category||'SELECTED WORK'}</span><strong>{p.title}</strong><small>KENFORD ABUKUSE</small></div>}</div>
    <div className="project-info"><div><h3>{p.title}</h3><span>{p.category}</span></div><span className="project-visit">VISIT WEBSITE ↗</span></div>
   </a>)}</div>
