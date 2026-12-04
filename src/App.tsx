@@ -1,93 +1,149 @@
-import { useState } from 'react'
-import { motion, useReducedMotion, type Variants } from 'framer-motion'
-import { ArrowDown, ArrowUpRight, Menu, X, MoveUpRight } from 'lucide-react'
+import { useEffect, useState, type FormEvent } from 'react'
+import { ArrowDownRight, ArrowUpRight, Menu, X } from 'lucide-react'
 
 const projects = [
-  { n: '01', name: 'WEB APPLICATION', type: 'FRONTEND ENGINEERING', year: '2026', desc: 'A responsive web experience built with a focus on clear navigation, thoughtful interface design and maintainable code.', tags: ['React', 'TypeScript', 'UI Design'], tone: 'sage', mark: 'WEB' },
-  { n: '02', name: 'FULL-STACK DEVELOPMENT', type: 'APPLICATION / DATABASE DESIGN', year: '2026', desc: 'Building connected application experiences, from user-facing interfaces to structured data and backend services.', tags: ['TypeScript', 'Database', 'APIs'], tone: 'silver', mark: 'DEV' },
-  { n: '03', name: 'ENGINEERING LAB', type: 'EXPERIMENTS / IN PROGRESS', year: '2026', desc: 'A growing collection of technical experiments, interface studies and practical engineering explorations.', tags: ['Engineering', 'Research', 'Prototyping'], tone: 'warm', mark: 'LAB' },
+  { id: '01', title: 'WEB APPLICATIONS', kind: 'INTERFACE ENGINEERING', note: 'Responsive interfaces, considered interactions and practical user experiences.', stack: 'REACT / TYPESCRIPT / CSS' },
+  { id: '02', title: 'SOFTWARE SYSTEMS', kind: 'APPLICATION DEVELOPMENT', note: 'Structured application logic, connected services and maintainable code.', stack: 'JAVASCRIPT / DATABASES / APIS' },
+  { id: '03', title: 'ENGINEERING STUDIES', kind: 'EXPERIMENTS & RESEARCH', note: 'Technical explorations, prototypes and ideas developed through hands-on learning.', stack: 'COMPUTER ENGINEERING / RESEARCH' },
 ]
-const skills = ['Software development', 'Frontend engineering', 'Responsive interfaces', 'Database design', 'Problem solving', 'Systems thinking', 'UI implementation', 'Version control']
-const reveal: Variants = {
-  hidden: { opacity: 0, y: 32 },
-  visible: { opacity: 1, y: 0, transition: { duration: .75, ease: [0.22, 1, 0.36, 1] } },
+const faqs = [
+  ['What kind of work do you do?', 'I focus on computer engineering and software development, including web interfaces, application development and technical problem solving.'],
+  ['Are you available for collaborations?', 'I am open to discussing thoughtful projects, learning opportunities and suitable collaborations.'],
+  ['How can I reach you?', 'Email abukusekenford@gmail.com or contact me on WhatsApp at +254 768 860 572.'],
+  ['Where are you based?', 'I am based in Kenya. I have not published a street address or office location on this website.'],
+]
+const pageMeta: Record<string, [string, string]> = {
+  '/': ['Kenford Abukuse | Computer Engineer & Developer', 'Kenford Abukuse is a computer engineering student and software developer in Kenya. Explore selected work, background and contact details.'],
+  '/about': ['About | Kenford Abukuse', 'Learn about Kenford Abukuse, computer engineering studies, interests and software development focus.'],
+  '/work': ['Selected Work | Kenford Abukuse', 'Selected software development and computer engineering work by Kenford Abukuse.'],
+  '/faq': ['Frequently Asked Questions | Kenford Abukuse', 'Answers about work, collaborations and how to contact Kenford Abukuse.'],
+  '/privacy': ['Privacy Policy | Kenford Abukuse', 'Privacy information for visitors to the Kenford Abukuse portfolio website.'],
+  '/terms': ['Terms of Use | Kenford Abukuse', 'Terms governing use of the Kenford Abukuse portfolio website.'],
+  '/thanks': ['Thank You | Kenford Abukuse', 'Thank you for getting in touch with Kenford Abukuse.'],
+  '/404': ['Page Not Found | Kenford Abukuse', 'The page you requested could not be found. Return to the Kenford Abukuse portfolio homepage.'],
 }
 
-function App() {
-  const [menuOpen, setMenuOpen] = useState(false)
-  const reduceMotion = useReducedMotion()
-  const closeMenu = () => setMenuOpen(false)
-  const motionProps = {
-    initial: reduceMotion ? false : 'hidden' as const,
-    whileInView: reduceMotion ? undefined : 'visible' as const,
-    viewport: { once: true, amount: .16 },
-    variants: reveal,
-  }
+function Header() {
+  const [open, setOpen] = useState(false)
+  return <header className="site-header">
+    <a className="brand" href="/">kenford abukuse<span>®</span></a>
+    <button className="mobile-menu" aria-label="Toggle menu" onClick={() => setOpen(!open)}>{open ? <X/> : <Menu/>}</button>
+    <nav className={open ? 'nav open' : 'nav'}>
+      <a href="/about" onClick={() => setOpen(false)}>ABOUT</a><i>▪</i>
+      <a href="/work" onClick={() => setOpen(false)}>PROJECTS</a><i>▪</i>
+      <a href="/#contact" onClick={() => setOpen(false)}>GET IN TOUCH</a>
+    </nav>
+    <a className="header-contact" href="mailto:abukusekenford@gmail.com">AVAILABLE FOR WORK <span>↗</span></a>
+  </header>
+}
 
-  return <main>
-    <div className="grain" />
-    <header className="topbar">
-      <a className="wordmark" href="#home" onClick={closeMenu}>K<span>.</span> A<span className="wordmark-small"> / ENGINEER</span></a>
-      <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation">{menuOpen ? <X /> : <Menu />}</button>
-      <nav className={menuOpen ? 'nav-links open' : 'nav-links'}>
-        {[['ABOUT', '#about'], ['SELECTED WORK', '#work'], ['CONTACT', '#contact']].map(([label, href]) => <a key={label} href={href} onClick={closeMenu}>{label}</a>)}
-        <a className="nav-availability" href="mailto:abukusekenford@gmail.com"><span /> AVAILABLE FOR OPPORTUNITIES</a>
-      </nav>
-    </header>
+function Footer() {
+  return <footer className="footer">
+    <a className="footer-name" href="/">kenford abukuse<span>®</span></a>
+    <div className="footer-links"><a href="/privacy">PRIVACY POLICY</a><a href="/terms">TERMS & CONDITIONS</a><a href="/faq">FAQ</a></div>
+    <div className="footer-copy">© 2026 KENFORD ABUKUSE</div>
+  </footer>
+}
 
-    <section className="hero" id="home">
-      <div className="hero-meta"><span>PORTFOLIO / 2026</span><span>KENYA · EAST AFRICA</span></div>
-      <div className="hero-copy">
-        <p className="eyebrow"><span className="eyebrow-line" /> COMPUTER ENGINEER & SOFTWARE DEVELOPER</p>
-        <h1>BUILDING<br />WITH <em>INTENT.</em></h1>
-        <p className="hero-intro">I turn ideas into thoughtful digital experiences — combining engineering, design and a curiosity for how things work.</p>
-        <div className="hero-actions"><a className="text-link" href="#work">EXPLORE SELECTED WORK <ArrowUpRight size={15}/></a><a className="text-link muted-link" href="#about">MORE ABOUT ME <ArrowDown size={14}/></a></div>
+function LegalPage({ type }: { type: 'privacy' | 'terms' }) {
+  const privacy = type === 'privacy'
+  return <main className="inner-page">
+    <div className="breadcrumbs"><a href="/">HOME</a><span>/</span><span>{privacy ? 'PRIVACY POLICY' : 'TERMS & CONDITIONS'}</span></div>
+    <p className="eyebrow">KENFORD ABUKUSE / WEBSITE INFORMATION</p>
+    <h1>{privacy ? 'PRIVACY\nPOLICY.' : 'TERMS &\nCONDITIONS.'}</h1>
+    <p className="legal-updated">LAST UPDATED: 4 DECEMBER 2026</p>
+    {privacy ? <>
+      <h2>01. INFORMATION YOU PROVIDE</h2><p>If you contact me by email or WhatsApp, I receive the information you choose to include in your message, such as your name, contact details and enquiry. Please avoid sending sensitive personal information.</p>
+      <h2>02. HOW INFORMATION IS USED</h2><p>Information you send is used to read and respond to your enquiry, discuss potential work and maintain the conversation you initiated. Your details are not offered for sale.</p>
+      <h2>03. COOKIES & ANALYTICS</h2><p>This portfolio does not currently declare an analytics provider or advertising tracker. If analytics or other tracking tools are added later, this policy should be updated to explain what they collect and how consent is handled where required.</p>
+      <h2>04. THIRD-PARTY SERVICES</h2><p>Links to services such as GitHub, email providers and WhatsApp are governed by their own privacy practices. When you follow an external link, review the relevant provider's policy.</p>
+      <h2>05. DATA RETENTION & YOUR REQUESTS</h2><p>Messages may be retained for as long as reasonably needed to respond and keep a record of the discussion. You can request access to, correction of or deletion of information you have sent by emailing abukusekenford@gmail.com.</p>
+      <h2>06. CONTACT</h2><p>Questions about this policy can be sent to <a href="mailto:abukusekenford@gmail.com">abukusekenford@gmail.com</a>.</p>
+    </> : <>
+      <h2>01. ABOUT THIS WEBSITE</h2><p>This website presents information about Kenford Abukuse and selected computer engineering and software development interests and work. Content is provided for general informational and portfolio purposes.</p>
+      <h2>02. INTELLECTUAL PROPERTY</h2><p>Unless otherwise stated, the written content, design and original materials on this website belong to Kenford Abukuse. Project names, logos and materials belonging to other parties remain the property of their respective owners.</p>
+      <h2>03. PERMITTED USE</h2><p>You may view and share links to this website for personal, educational or professional reference. You may not reproduce substantial website content or present it as your own without permission.</p>
+      <h2>04. ACCURACY & AVAILABILITY</h2><p>Website content may change as projects and experience develop. No guarantee is made that the website will always be available or that every item is free from error.</p>
+      <h2>05. EXTERNAL LINKS</h2><p>External websites are provided for convenience. I do not control and am not responsible for their content, availability or policies.</p>
+      <h2>06. CONTACT</h2><p>Questions about these terms can be sent to <a href="mailto:abukusekenford@gmail.com">abukusekenford@gmail.com</a>.</p>
+    </>}
+  </main>
+}
+
+function MainPage() {
+  return <>
+    <section className="hero" id="top">
+      <div className="hero-topline"><span>INDEPENDENT COMPUTER ENGINEER</span><span>KENYA / EAST AFRICA</span></div>
+      <div className="hero-title">
+        <p className="eyebrow">DESIGN MINDED. ENGINEERING LED.</p>
+        <h1>WORK THAT<br/>BEGINS <em>WITH</em><br/>CURIOSITY.</h1>
+        <p className="hero-description">I build digital experiences and software with a focus on clarity, function and considered detail.</p>
+        <div className="hero-actions"><a href="#work">EXPLORE PROJECTS <ArrowUpRight size={14}/></a><a href="#contact">START A PROJECT <ArrowUpRight size={14}/></a></div>
       </div>
-      <div className="portrait-stage">
-        <div className="portrait-glow" />
-        <div className="portrait-frame"><img src="/portrait.jpg" alt="Portrait of Kenford Abukuse" onError={(e) => { e.currentTarget.style.opacity = '0' }} /><div className="portrait-fallback"><span>KA</span><small>PORTRAIT<br/>IMAGE</small></div></div>
-        <div className="orbit orbit-one"><div className="orbit-card card-one"><small>ENGINEERING</small><b>Ideas into<br/>interfaces.</b><span>01 — BUILD</span></div><div className="orbit-card card-two"><small>SELECTED DISCIPLINES</small><b>Logic / Craft<br/>Curiosity</b><span>02 — THINK</span></div></div>
-        <div className="orbit orbit-two"><div className="orbit-chip chip-one">RESEARCH ↗</div><div className="orbit-chip chip-two">DEVELOPMENT ↗</div><div className="orbit-chip chip-three">DESIGN SYSTEMS ↗</div></div>
-        <div className="portrait-index"><span>FIG. 01</span><span>THE PERSON BEHIND THE WORK</span></div>
+      <div className="portrait-composition">
+        <div className="portrait-halo"/>
+        <img className="portrait" src="/portrait.jpg" alt="Kenford Abukuse wearing a dark hoodie and glasses, photographed against a warm orange background"/>
+        <div className="orbit orbit-a"><div className="orbit-panel panel-a"><span>COMPUTER ENGINEERING</span><strong>Ideas into<br/>working systems.</strong><small>KENFORD / 001</small></div><div className="orbit-panel panel-b"><span>SOFTWARE DEVELOPMENT</span><strong>Thoughtful<br/>digital craft.</strong><small>KENFORD / 002</small></div></div>
+        <div className="orbit orbit-b"><div className="orbit-label label-a">INTERFACE DESIGN / 01</div><div className="orbit-label label-b">DEVELOPMENT / 02</div><div className="orbit-label label-c">PROBLEM SOLVING / 03</div></div>
       </div>
-      <div className="hero-bottom"><span>SCROLL TO EXPLORE</span><div className="scroll-line" /><span>01 / 04</span></div>
-      <div className="hero-side-note">THOUGHTFUL BY DESIGN — BUILT TO BE USEFUL</div>
+      <div className="hero-bottomline"><span>SCROLL TO EXPLORE</span><span className="thin-line"/><span>PORTFOLIO / 2026</span></div>
+    </section>
+
+    <section className="collaborations" id="work">
+      <div className="section-intro"><span>01 / SELECTED WORK</span><p>A SELECTION OF<br/>PROJECTS & STUDIES.</p></div>
+      <div className="project-index"><div className="index-head"><span>PROJECT</span><span>DISCIPLINE</span><span>YEAR</span><span>OPEN</span></div>
+        {projects.map(p => <a className="index-row" href={'/case-study/'+p.id}><span>{p.id} / {p.title}</span><span>{p.kind}</span><span>2026</span><span>↗</span></a>)}
+      </div>
+      <div className="project-gallery">{projects.map((p,i)=><a className={'gallery-tile tile-'+(i+1)} href={'/case-study/'+p.id} key={p.id}><div className="tile-art"><span>{p.id}</span><strong>{['WEB','SYSTEMS','LAB'][i]}</strong><small>{p.stack}</small></div><div className="tile-caption"><span>{p.title}</span><span>VIEW CASE STUDY ↗</span></div></a>)}</div>
     </section>
 
     <section className="manifesto">
-      <div className="section-kicker"><span>01 / PRINCIPLE</span><span>THE WAY I THINK</span></div>
-      <motion.h2 {...motionProps}>GOOD WORK STARTS<br/>WITH <em>GOOD QUESTIONS.</em><br/>THEN COMES THE CRAFT.</motion.h2>
-      <div className="manifesto-foot"><span>CLARITY OVER NOISE</span><span className="manifesto-rule" /><p>I believe the best digital products feel considered, work intuitively and solve real problems. Every detail should have a reason to be there.</p></div>
+      <div className="manifesto-rule"><span>02 / APPROACH</span><span>LESS, BUT BETTER</span></div>
+      <h2>GOOD WORK IS BUILT ON GOOD<br/>QUESTIONS. <em>STRATEGY PROVIDES</em><br/>THE DIRECTION. DESIGN GIVES IT<br/>FORM, AND REFINEMENT ENSURES<br/><em>EVERY DETAIL SERVES THE</em><br/>BIGGER PICTURE.</h2>
     </section>
 
-    <section className="work-section" id="work">
-      <div className="section-kicker"><span>02 / SELECTED WORK</span><span>A SELECTION OF BUILDS & EXPERIMENTS</span></div>
-      <div className="section-heading"><h2>THE WORK<br/><em>SO FAR.</em></h2><p>A few projects from the workshop. Each one is an opportunity to learn, solve and make something useful.</p></div>
-      <div className="project-list">
-        {projects.map((project) => <motion.article className="project-row" key={project.n} {...motionProps}>
-          <div className="project-visual"><div className={'project-screen '+project.tone}><div className="screen-top"><span>{project.mark}®</span><span>PROJECT / {project.n}</span><span>↗</span></div><div className="screen-lines"><i/><i/><i/></div><strong>{project.mark}</strong><div className="screen-bottom"><span>DESIGNED WITH INTENT</span><span>KENFORD ABUKUSE</span></div></div><span className="visual-caption">PROJECT PREVIEW / {project.n}</span></div>
-          <div className="project-info"><div className="project-number">{project.n} <span>— {project.year}</span></div><p className="eyebrow">{project.type}</p><h3>{project.name}</h3><p className="project-desc">{project.desc}</p><div className="tag-list">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div><a className="project-link" href="mailto:abukusekenford@gmail.com?subject=Project%20enquiry">DISCUSS A SIMILAR PROJECT <MoveUpRight size={15}/></a></div>
-        </motion.article>)}
-      </div>
-      <div className="work-note"><span>MORE PROJECTS ARE TAKING SHAPE.</span><span>CHECK BACK SOON ↗</span></div>
+    <section className="portrait-feature">
+      <div className="feature-backdrop"/>
+      <img src="/portrait.jpg" alt="Portrait of Kenford Abukuse" />
+      <div className="feature-caption"><span>KENFORD ABUKUSE</span><span>COMPUTER ENGINEER / SOFTWARE DEVELOPER</span></div>
+      <div className="feature-strip"><span>THOUGHTFUL BY DESIGN</span><span>BUILT WITH PURPOSE</span><span>ALWAYS LEARNING</span></div>
     </section>
 
-    <section className="about-section" id="about">
-      <div className="section-kicker"><span>03 / A LITTLE ABOUT ME</span><span>THE PERSON & THE PROCESS</span></div>
-      <div className="about-grid">
-        <div className="about-title"><h2>CURIOUS<br/>BY NATURE.<br/><em>ENGINEERED</em><br/>TO BUILD.</h2><div className="about-stamp">KENFORD<br/>ABUKUSE<br/><span>COMPUTER ENGINEER</span></div></div>
-        <div className="about-copy"><p className="about-lead">I'm Kenford Abukuse — a computer engineering student and software developer interested in building useful, well-crafted technology.</p><p>I enjoy the space where logical thinking meets creative problem-solving: understanding a challenge, breaking it down and shaping a solution that feels clear and works reliably.</p><p>I'm currently studying at the University of the People and continuously developing my skills through hands-on projects, experimentation and learning by building.</p><div className="about-details"><div><span>BASED IN</span><b>KENYA, EAST AFRICA</b></div><div><span>EDUCATION</span><b>UNIVERSITY OF THE PEOPLE</b></div><div><span>FOCUS</span><b>COMPUTER ENGINEERING</b></div></div></div>
-      </div>
-      <div className="skills-block"><div className="skills-heading"><span>TOOLS & CAPABILITIES</span><span>ALWAYS LEARNING / ALWAYS BUILDING</span></div><div className="skills-grid">{skills.map((skill, i) => <div className="skill" key={skill}><span>0{i+1}</span>{skill}<ArrowUpRight size={13}/></div>)}</div></div>
+    <section className="about-block" id="about">
+      <div className="section-intro"><span>03 / THE PERSON</span><p>ABOUT<br/>KENFORD.</p></div>
+      <div className="about-content"><h2>CURIOUS MIND.<br/><em>ENGINEERING FOCUS.</em></h2><p>I'm Kenford Abukuse, a computer engineering student at the University of the People. I enjoy understanding how technology works and building software that makes complex tasks feel clear and useful.</p><a className="underlined-link" href="/about">MORE ABOUT ME <ArrowUpRight size={14}/></a></div>
     </section>
 
-    <section className="contact-section" id="contact">
-      <div className="section-kicker"><span>04 / START A CONVERSATION</span><span>HAVE SOMETHING IN MIND?</span></div>
-      <div className="contact-main"><p className="eyebrow"><span className="eyebrow-line"/> OPEN TO GOOD IDEAS & COLLABORATIONS</p><h2>LET'S MAKE<br/><em>IT MATTER.</em></h2><a className="contact-cta" href="mailto:abukusekenford@gmail.com">GET IN TOUCH <ArrowUpRight size={19}/></a></div>
-      <div className="contact-bottom"><div><span className="contact-label">EMAIL</span><a href="mailto:abukusekenford@gmail.com">ABUKUSEKENFORD@GMAIL.COM</a></div><div><span className="contact-label">WHATSAPP</span><a href="https://wa.me/254768860572" target="_blank" rel="noreferrer">+254 768 860 572 ↗</a></div><div><span className="contact-label">GITHUB</span><a href="https://github.com/abukusetech" target="_blank" rel="noreferrer">ABUKUSETECH ↗</a></div></div>
+    <section className="contact-block" id="contact">
+      <div className="section-intro"><span>04 / CONTACT</span><p>LET'S CREATE<br/>SOMETHING MEANINGFUL.</p></div>
+      <div className="contact-content"><p>HAVE A PROJECT, AN IDEA OR A GOOD QUESTION?</p><h2>LET'S<br/><em>TALK.</em></h2><a className="contact-link" href="mailto:abukusekenford@gmail.com">ABUKUSEKENFORD@GMAIL.COM <ArrowUpRight size={16}/></a><div className="contact-details"><div><span>EMAIL</span><a href="mailto:abukusekenford@gmail.com">SEND AN EMAIL ↗</a></div><div><span>WHATSAPP</span><a href="https://wa.me/254768860572" target="_blank" rel="noreferrer">+254 768 860 572 ↗</a></div><div><span>GITHUB</span><a href="https://github.com/abukusetech" target="_blank" rel="noreferrer">ABUKUSETECH ↗</a></div></div></div>
     </section>
+  </>
+}
 
-    <footer className="footer"><a className="footer-mark" href="#home">K<span>.</span>A</a><div className="footer-center">DESIGNED WITH INTENT.<br/>BUILT WITH CURIOSITY.</div><div className="footer-right"><span>© 2026 KENFORD ABUKUSE</span><a href="#home">BACK TO TOP ↑</a></div></footer>
-  </main>
+function AboutPage() {
+  return <main className="inner-page"><div className="breadcrumbs"><a href="/">HOME</a><span>/</span><span>ABOUT</span></div><p className="eyebrow">THE PERSON BEHIND THE WORK</p><h1>ABOUT<br/><em>KENFORD.</em></h1><div className="inner-copy"><p>I'm Kenford Abukuse, a computer engineering student at the University of the People. I am interested in software development, digital experiences and understanding the systems behind the technology we use.</p><p>I approach projects by learning the problem, breaking it into manageable parts and building a solution with clarity and care. I am continuously developing my skills through study and practical work.</p><h2>AREAS OF INTEREST</h2><p>Computer engineering · Software development · Frontend engineering · Application design · Technical problem solving</p><a className="underlined-link" href="/work">EXPLORE SELECTED WORK ↗</a></div></main>
+}
+function WorkPage() {
+ return <main className="inner-page"><div className="breadcrumbs"><a href="/">HOME</a><span>/</span><span>PROJECTS</span></div><p className="eyebrow">A SELECTION OF PROJECTS & STUDIES</p><h1>SELECTED<br/><em>WORK.</em></h1><div className="work-page-list">{projects.map(p=><a href={'/case-study/'+p.id} key={p.id}><span>{p.id}</span><strong>{p.title}</strong><span>{p.kind}</span><span>OPEN ↗</span></a>)}</div></main>
+}
+function CaseStudy({ id }: { id: string }) {
+ const project=projects.find(p=>p.id===id)
+ if(!project) return <NotFound/>
+ return <main className="inner-page"><div className="breadcrumbs"><a href="/">HOME</a><span>/</span><a href="/work">PROJECTS</a><span>/</span><span>{project.title}</span></div><p className="eyebrow">CASE STUDY / {project.id}</p><h1>{project.title.split(' ').join('\n')}<em>.</em></h1><div className="case-meta"><div><span>DISCIPLINE</span><b>{project.kind}</b></div><div><span>YEAR</span><b>2026</b></div><div><span>TOOLS / TOPICS</span><b>{project.stack}</b></div></div><div className="case-body"><h2>OVERVIEW</h2><p>{project.note}</p><h2>PROCESS & DECISIONS</h2><p>This project entry is a portfolio placeholder. Detailed implementation notes, design decisions and supporting materials will be added when the project details and verified screenshots are ready.</p><h2>OUTCOME & LEARNINGS</h2><p>No performance figures or client outcomes are claimed here. The case study will be updated with documented results and lessons from the finished work.</p><a className="underlined-link" href="/work">BACK TO ALL PROJECTS ↗</a></div></main>
+}
+function FAQPage() {
+ return <main className="inner-page"><div className="breadcrumbs"><a href="/">HOME</a><span>/</span><span>FAQ</span></div><p className="eyebrow">A FEW USEFUL DETAILS</p><h1>FREQUENTLY<br/><em>ASKED.</em></h1><div className="faq-list">{faqs.map(([q,a],i)=><details key={q}><summary><span>0{i+1}</span>{q}<b>+</b></summary><p>{a}</p></details>)}</div></main>
+}
+function ThanksPage() { return <main className="inner-page simple-page"><p className="eyebrow">MESSAGE RECEIVED</p><h1>THANK<br/><em>YOU.</em></h1><p className="inner-lead">Thanks for reaching out. If you sent an email or WhatsApp message, I'll review it and reply as soon as I can.</p><a className="underlined-link" href="/">RETURN TO HOME ↗</a></main> }
+function NotFound() { return <main className="inner-page simple-page"><p className="eyebrow">ERROR / 404</p><h1>NOT HERE.<br/><em>NOT LOST.</em></h1><p className="inner-lead">The page you're looking for doesn't exist or may have moved.</p><a className="underlined-link" href="/">BACK TO HOME ↗</a></main> }
+
+function App() {
+ const [path,setPath]=useState(window.location.pathname.replace(/\/$/,'') || '/')
+ useEffect(()=>{const onPop=()=>setPath(window.location.pathname.replace(/\/$/,'')||'/');window.addEventListener('popstate',onPop);return()=>window.removeEventListener('popstate',onPop)},[])
+ useEffect(()=>{const meta=pageMeta[path]||pageMeta['/404'];document.title=meta[0];let description=document.querySelector('meta[name="description"]');if(!description){description=document.createElement('meta');description.setAttribute('name','description');document.head.appendChild(description)}description.setAttribute('content',meta[1])},[path])
+ const isCase=path.startsWith('/case-study/')
+ const page=path==='/'?<MainPage/>:path==='/about'?<AboutPage/>:path==='/work'?<WorkPage/>:path==='/faq'?<FAQPage/>:path==='/privacy'?<LegalPage type="privacy"/>:path==='/terms'?<LegalPage type="terms"/>:path==='/thanks'?<ThanksPage/>:isCase?<CaseStudy id={path.split('/')[2]}/>:<NotFound/>
+ return <><div className="cursor-dot"/><Header/>{page}<div className="mobile-contact"><a href="mailto:abukusekenford@gmail.com">CONTACT KENFORD ↗</a></div><Footer/></>
 }
 export default App
